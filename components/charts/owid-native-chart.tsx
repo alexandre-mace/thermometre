@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Check, ExternalLink, Plus, X } from "lucide-react"
+import { Check, ExternalLink, X } from "lucide-react"
 import {
   Area,
   AreaChart,
@@ -13,6 +13,7 @@ import {
   LineChart,
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
+  type TooltipContentProps,
   XAxis,
   YAxis,
 } from "recharts"
@@ -372,20 +373,20 @@ export function OwidNativeChart({
   const couleur = (nom: string, index: number) =>
     COULEURS_SERIES[nom] ?? PALETTE[index % PALETTE.length]
 
-  const infobulle = ({ active, payload, label }: any) => {
+  const infobulle = ({ active, payload, label }: TooltipContentProps) => {
     if (!active || !payload?.length) return null
     return (
       <div className="rounded-md border border-border bg-card px-3 py-2 text-xs shadow-sm">
-        <p className="mb-1 font-medium">{formatX(label)}</p>
-        {[...payload].reverse().map((p: any) => (
-          <p key={p.dataKey} className="flex items-center gap-1.5">
+        <p className="mb-1 font-medium">{formatX(label ?? "")}</p>
+        {[...payload].reverse().map((p) => (
+          <p key={String(p.dataKey)} className="flex items-center gap-1.5">
             <span
               className="inline-block size-2 rounded-full"
               style={{ background: p.color || p.payload?.fill }}
             />
-            {multiEntites ? entiteFr(p.dataKey) : serieFr(p.dataKey)} :{" "}
+            {multiEntites ? entiteFr(String(p.dataKey)) : serieFr(String(p.dataKey))} :{" "}
             <span className="font-medium">
-              {compact(p.value)}
+              {compact(Number(p.value))}
               {unite && ` ${unite}`}
             </span>
           </p>
@@ -486,7 +487,7 @@ export function OwidNativeChart({
       {/* Explorer : les pays sélectionnés, retirables d'un clic. */}
       {dataset.kind === "multiline" && (
         <div className="flex flex-wrap items-center gap-1.5 px-5 pt-2">
-          {paysActifs.map((p, i) => (
+          {paysActifs.map((p) => (
             <button
               key={p}
               type="button"
@@ -517,7 +518,7 @@ export function OwidNativeChart({
       >
         {erreur ? (
           <div className="flex h-full items-center justify-center px-6 text-center text-xs text-muted-foreground">
-            Ces données n'ont pas pu être chargées depuis Our World in Data.
+            Ces données n&apos;ont pas pu être chargées depuis Our World in Data.
             Réessayez, ou revenez à la vue par défaut.
           </div>
         ) : dataset.kind === "bar" ? (

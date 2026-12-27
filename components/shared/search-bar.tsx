@@ -1,7 +1,6 @@
 "use client"
 
-import { useState, useMemo, useEffect } from "react"
-import { Search } from "lucide-react"
+import { useState, useMemo } from "react"
 import type { TabId } from "@/components/climate-tabs"
 import {
   causesFigures,

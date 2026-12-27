@@ -6,7 +6,7 @@ import { dataset as calottes } from "@/lib/owid/ice-sheet-mass-balance"
 import { dataset as planeteVivante } from "@/lib/owid/global-living-planet-index"
 import { SourceFooter } from "@/components/shared/source-footer"
 import { ConsequencesGrid } from "./consequences-grid"
-import { consequencesFigures, consequencesOwid } from "@/lib/climate-data"
+import { consequencesFigures } from "@/lib/climate-data"
 import type { SectionNavItem } from "@/components/shared/section-nav"
 
 export const consequencesNav: SectionNavItem[] = [
